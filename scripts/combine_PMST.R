@@ -1,7 +1,7 @@
 # Script for combining all the PMST sets into one file, reading them directly from the GitHub repositories
 
 # Author: Sandra Auderset
-# Last modified: 2025-12-09
+# Last modified: 2026-01-23
 
 
 # load packages
@@ -28,8 +28,9 @@ get_pmst_langs <- function() {
   return(repos_names)
 }
 
-# get repo list and remove the repo with the supplementary materials
+# get repo list, subset for PMST repos, and remove the repo with the supplementary materials
 pmst_repos <- get_pmst_repos()
+pmst_repos <- str_subset(pmst_repos, "PMST")
 pmst_repos <- pmst_repos[! pmst_repos %in% "isw-unibe-ch/PMST-Meta"]
 
 # get names list and remove the suppl. materials
