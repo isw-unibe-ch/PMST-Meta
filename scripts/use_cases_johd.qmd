@@ -235,8 +235,8 @@ distribution_tap <- ggplot(morphs_count_tap, aes(x = morph, y = n)) +
   theme_bw() +
   theme(legend.position = "top",
         axis.title = element_blank(),
-        axis.text.x = element_text(angle = 90),
-        text = element_text(family = "Helvetica"))
+        axis.text.x = element_text(angle = 90, size = 12),
+        text = element_text(family = "Helvetica", size = 14))
 distribution_tap
 ```
 
@@ -263,11 +263,10 @@ distribution_person <- ggplot(morphs_count_p, aes(x = morph, y = n)) +
   theme_bw() +
   theme(legend.position = "top",
         axis.title = element_blank(),
-        axis.text.x = element_text(angle = 90),
-        text = element_text(family = "Helvetica"))
+        axis.text.x = element_text(angle = 90, size = 12),
+        text = element_text(family = "Helvetica", size = 14))
 distribution_person
 ```
-
 
 Distribution across number configurations.
 
@@ -296,8 +295,8 @@ distribution_number <- ggplot(morphs_count_n, aes(x = morph, y = n)) +
   theme_bw() +
   theme(legend.position = "top",
         axis.title = element_blank(),
-        axis.text.x = element_text(angle = 90),
-        text = element_text(family = "Helvetica"))
+        axis.text.x = element_text(angle = 90, size = 12),
+        text = element_text(family = "Helvetica", size = 14))
 distribution_number
 ```
 
@@ -318,7 +317,6 @@ ggsave(here("plots/distribution_plot.png"),
        height = 25, width = 25, units = "cm", dpi = 600)
 ```
 
-
 # Use case: Comparing the length of forms across languages
 
 We compare the length of forms across person scenarios in transitive affirmative forms.
@@ -334,8 +332,7 @@ trans_aff <- all_forms %>%
   filter(POL=="aff", !is.na(O_Person))
 ```
 
-Before plotting, we recode the INCL as a person form, and add an additional variable summarizing scenarios in that way. We also add a variable that classifies scenarios into local, direct, inverse, and non-local for coloring.
-Then we count the number of phonemes per form, omitting tone (because it is not marked for all languages that have tone).
+Before plotting, we recode the INCL as a person form, and add an additional variable summarizing scenarios in that way. We also add a variable that classifies scenarios into local, direct, inverse, and non-local for coloring. Then we count the number of phonemes per form, omitting tone (because it is not marked for all languages that have tone).
 
 ```{r}
 trans_aff_scen <- trans_aff %>%
@@ -350,17 +347,17 @@ trans_aff_scen <- trans_aff %>%
   mutate(scenario_color = as.factor(case_match(scenario_combined,
                                  "1>2" ~ "local",
                                  "2>1" ~ "local",
-                                 "3>1" ~ "inverse",
-                                 "3>2" ~ "inverse",
-                                 "1>3" ~ "direct",
-                                 "2>3" ~ "direct",
+                                 "3>1" ~ "3>SAP",
+                                 "3>2" ~ "3>SAP",
+                                 "1>3" ~ "SAP>3",
+                                 "2>3" ~ "SAP>3",
                                  "3>3" ~ "non-local",
-                                 "INCL>3" ~ "direct",
-                                 "3>INCL" ~ "inverse"))) %>%
+                                 "INCL>3" ~ "SAP>3",
+                                 "3>INCL" ~ "3>SAP")),
+         scenario_color = factor(scenario_color, levels = c("local", "3>SAP", "SAP>3", "non-local"))) %>%
   mutate(language_id = factor(str_to_title(language_id), levels = c("Ranglong", "Chiru", "Analnaga", "Monsang", "Lamkang", "Hmar", "Pangkhua", "Hyow")))
 glimpse(trans_aff_scen)
 ```
-
 
 ```{r}
 # split the dataframe per language for better plotting
@@ -373,21 +370,26 @@ plots_trans_aff <- lapply(names(trans_aff_split), function(i) {
     scale_fill_bmj(name = "Type of Scenario") +
     stat_summary(fun.data=mean_sdl, geom="pointrange", color = "grey20", size = 0.3, show.legend = FALSE) +
     scale_y_continuous(breaks = seq(0, max(trans_aff_split[[i]]$phon_count), 1)) +
-    labs(title = paste(i, "- TR.AFF"), y = "Length in phonemes", x = "Scenario") +
+    labs(title = paste(i, "- TR.AFF"), x = "Scenario") +
     theme_bw() +
-    theme(axis.text.x = element_text(angle = 90),
-          strip.text.x = element_text(size = 12),
-          axis.title.x = element_blank())
+    theme(axis.text.x = element_text(angle = 90, size = 20),
+          strip.text.x = element_text(size = 20),
+          axis.title = element_blank(),
+          legend.text = element_text(size = 20),
+          text = element_text(family = "Helvetica", size = 20))
 })
 plots_trans_aff
 
 plots_trans_aff_grid <- ggarrange(plotlist = plots_trans_aff, 
                                        ncol = 4, nrow = 2, align = "hv",
-                                       common.legend = TRUE, legend = "top")
-plots_trans_aff_grid
+                                       common.legend = TRUE, legend = "bottom")
+# add common y-axis label
+plots_trans_aff_final <- annotate_figure(plots_trans_aff_grid,
+                                         left = text_grob("Length in phonemes", rot = 90, size = 22, family = "Helvetica"))
+plots_trans_aff_final
 
 # write out to file
-ggsave(here("plots/length_scenario_tr_aff.png"), plots_trans_aff_grid, height = 25, width = 45, units = "cm", dpi = 600)
+ggsave(here("plots/length_scenario_tr_aff.png"), plots_trans_aff_final, height = 25, width = 45, units = "cm", dpi = 600)
 ```
 
 We make the plot again, but only with default forms for comparison.
@@ -423,5 +425,3 @@ plots_trans_aff_def_grid
 # write out to file
 ggsave(here("plots/length_scenario_tr_aff_def.png"), plots_trans_aff_def_grid, height = 25, width = 45, units = "cm", dpi = 600)
 ```
-
-
