@@ -1,9 +1,23 @@
 Language_Name	Language_ID	Glottocode	ISOcode	Group	Latitude	Longitude	Sources	Comment	N_Forms	N_Scenarios	ZenodoDOI
 Anal Naga	analnaga	anal1239	anm	North-West	24.33	94	Ozerov2019Anal; Ozerov2025Anal		311	184	10.5281/zenodo.17881855
 Chiru	chiru	chir1283 	cdf	North-West	24.54	93.65	Awan2019Chiru; Awan2025Chiru		674	165	10.5281/zenodo.17779437
+Chorei	chorei	chor1276	rnl	North-West	24.3	92.3	Jana2025Chorei				
 Hmar	hmar	hmar1241	hmr	North-West	24.35	93.7	Infimate2025Hmar		267	163	10.5281/zenodo.17779055
 Hyow	hyow	khya1239	(csh)	South	22.37	92.17	Zakaria2018Hyow	The isocode given for PARALEX is that of Asho Chin, of which Hyow is considered to be a dialect. However, Hyow is not readily mututally intelligible with Asho and thus this isocode should not be used to refer to Hyow.	917	352	10.5281/zenodo.17788529
+Kakching Mantak Kom	komkakchingmantak	komi1270	kmm	North-West	24.52	93.97	Kanshouwa2026KakchingmanthakKom	The isocode given for PARALEX refers to Kom in general, not to this specific variety (for which there is no isocode or glottocode).			
+Khoirentak Kom	komkhoirentak	komi1270	kmm	North-West	24.51	93.72	Kanshouwa2026KhoirentakKom	The isocode given for PARALEX refers to Kom in general, not to this specific variety (for which there is no isocode or glottocode).			
+Litan Kom	komlitan	komi1270	kmm	North-West	24.44	93.96	Kanshouwa2026LitanKom	The isocode given for PARALEX refers to Kom in general, not to this specific variety (for which there is no isocode or glottocode).			
+Moirang Mantak Kom	kommoirangmantak	komi1270	kmm	North-West	24.43	93.79	Kanshouwa2026MoirangmantakKom	The isocode given for PARALEX refers to Kom in general, not to this specific variety (for which there is no isocode or glottocode).			
+Nungthangtampak Kom	komnungthangtampak	komi1270	kmm	North-West	24.36	93.8	Kanshouwa2026NungthangtampakKom	The isocode given for PARALEX refers to Kom in general, not to this specific variety (for which there is no isocode or glottocode).			
+Saikul Kom	komsaikul	komi1270	kmm	North-West	25.05	94.02	Kanshouwa2026SaikulKom	The isocode given for PARALEX refers to Kom in general, not to this specific variety (for which there is no isocode or glottocode).			
+Thayong Kom	komthayong	komi1270	kmm	North-West	24.79	94.07	Kanshouwa2026ThayongKom	The isocode given for PARALEX refers to Kom in general, not to this specific variety (for which there is no isocode or glottocode).			
+Hakha Lai	laihakha	haka1240	cnh	Central	22.87	92.82	Vanbik2026Hakhalai				
 Lamkang	lamkang	lamk1238	lmk	North-West	24.42	93.95	Chelliah2019Lamkang		298	158	10.5281/zenodo.17780049
+Saibol Maring	maringsaibol	mari1416	nng	unclassified	24.48	94.33	Kanshouwa2026Saibol				
+Mizo	mizo	lush1249	lus	Central	23.73	92.72	Lalhminghlui2026Mizo 				
 Monsang	monsang	mons1234	nmh	North-West	24.43	94.01	Konnerth2025Monsang		336	163	10.5281/zenodo.17865713
 Pangkhua	pangkhua	pank1249	pkh	Central	22.41	92.46	Akter2024Grammar; Akter2024Argument; Akter2016Endangerment		149	145	10.5281/zenodo.17866617
+Purum Likli	purumlikli	puru1266	pub	North-West	24.97	94	Kanshouwa2026PurumLikli				
 Ranglong	ranglong	rang1271	(rnl)	North-West	24.33	92.22	Brown2025Ranglong	The isocode given for PARALEX actually refers to a group of varieties (‘Halam’), many of which exhibit low mutual intelligibility with Ranglong. We discourage using this isocode for Ranglong.	255	142	10.5281/zenodo.17778036
+Tedim	tedim	tedi1235	ctd	North-East	23.61	93.52	Zhou2025Tedim; Otsuka2014Tedim				
+Vaiphei	vaiphei	vaip1239	vap	North-East	25.17	93.01	Reich2026Vaiphei				

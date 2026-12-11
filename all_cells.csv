@@ -354,11 +354,6 @@ cell_id,POS,label
 3.sg.3.du.fut.neg,verb,3SG>3DU.FUT.NEG
 3.sg.3.du.nfut.aff,verb,3SG>3DU.NFUT.AFF
 3.sg.3.du.nfut.neg,verb,3SG>3DU.NFUT.NEG
-1.pl.fut.aff,verb,1PL.FUT.AFF
-1.pl.fut.neg,verb,1PL.FUT.NEG
-1.pl.nfut.aff,verb,1PL.NFUT.AFF
-1.pl.nfut.neg,verb,1PL.NFUT.NEG
-1.du,pronoun,1DU
 1.pl.2.pl.fut.aff,verb,1PL>2PL.FUT.AFF
 1.pl.2.pl.fut.neg,verb,1PL>2PL.FUT.NEG
 1.pl.2.pl.nfut.aff,verb,1PL>2PL.NFUT.AFF
@@ -375,6 +370,10 @@ cell_id,POS,label
 1.pl.3.sg.fut.neg,verb,1PL>3SG.FUT.NEG
 1.pl.3.sg.nfut.aff,verb,1PL>3SG.NFUT.AFF
 1.pl.3.sg.nfut.neg,verb,1PL>3SG.NFUT.NEG
+1.pl.fut.aff,verb,1PL.FUT.AFF
+1.pl.fut.neg,verb,1PL.FUT.NEG
+1.pl.nfut.aff,verb,1PL.NFUT.AFF
+1.pl.nfut.neg,verb,1PL.NFUT.NEG
 2.pl.1.pl.fut.aff,verb,2PL>1PL.FUT.AFF
 2.pl.1.pl.fut.neg,verb,2PL>1PL.FUT.NEG
 2.pl.1.pl.nfut.aff,verb,2PL>1PL.NFUT.AFF
@@ -391,3 +390,4 @@ cell_id,POS,label
 3.sg.1.pl.fut.neg,verb,3SG>1PL.FUT.NEG
 3.sg.1.pl.nfut.aff,verb,3SG>1PL.NFUT.AFF
 3.sg.1.pl.nfut.neg,verb,3SG>1PL.NFUT.NEG
+1.du,pronoun,1DU

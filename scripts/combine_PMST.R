@@ -1,7 +1,7 @@
 # Script for combining all the PMST sets into one file, reading them directly from the GitHub repositories
 
 # Author: Sandra Auderset
-# Last modified: 2026-01-23
+# Last modified: 2026-12-11
 
 
 # load packages
@@ -51,7 +51,7 @@ get_forms <- function(repos) {
 
 # apply the function 
 forms_dataframe <- get_forms(pmst_repos) %>%
-  select(language_id, form_id:analysed_orth_form, source, page, ends_with("_tag"))
+  select(language_id, form_id:analysed_orth_form, ends_with("_tag"), source, page)
 glimpse(forms_dataframe)
 
 # write to Supplementary Materials folder (adjust with your own filepath)
